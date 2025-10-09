@@ -44,11 +44,7 @@ const Map = (): React.JSX.Element => {
   };
 
   return (
-    <MapView
-      style={styles.map}
-      initialRegion={initialRegion}
-      onLongPress={handleDoublePress}
-    >
+    <MapView style={styles.map} initialRegion={initialRegion} onLongPress={handleDoublePress}>
       <MarkerList markers={markers} />
     </MapView>
   );
