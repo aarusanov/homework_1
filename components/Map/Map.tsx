@@ -6,6 +6,7 @@ import { Marker } from '@/types/Marker.type';
 
 import styles from './styles';
 
+/** Начальное положение на карте. */
 const initialRegion = {
   latitude: 37.78825,
   longitude: -122.4324,
@@ -23,7 +24,11 @@ const initialMarkers: Marker[] = [
   },
 ];
 
-const Map = (): React.JSX.Element => {
+/**
+ * Компонент для отображения карты.
+ * @component
+ */
+const Map: React.FC = () => {
   const [markers, setMarkers] = useState<Marker[]>(initialMarkers);
 
   const handleDoublePress = (event: LongPressEvent) => {
