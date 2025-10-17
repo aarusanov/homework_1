@@ -1,7 +1,5 @@
-import { MarkerImage } from './MarkerImage.type';
-
-/** Интерфейс, представляющий географическую точку на карте. */
-export interface Marker {
+/** Интерфейс, представляющий DTO для чтения географической точки на карте. */
+export interface MarkerRead {
   /** Уникальный идентификатор маркера. */
   id: number;
 
@@ -13,7 +11,13 @@ export interface Marker {
 
   /** Дата и время создания объекта в системе. */
   createdAt: Date;
+}
 
-  /** Коллекция изображений, привязанных к данному маркеру. */
-  markerImages: MarkerImage[];
+/** Интерфейс, представляющий DTO на создание географической точки на карте. */
+export interface MarkerCreate {
+  /** Географическая широта точки. */
+  latitude: number;
+
+  /** Географическая долгота точки градусах. */
+  longitude: number;
 }
