@@ -1,8 +1,6 @@
-import { useState } from 'react';
-import MapView, { LongPressEvent } from 'react-native-maps';
+import MapView, { LongPressEvent, Marker } from 'react-native-maps';
 
-import { MarkerList } from '@/components/MarkerList.tsx';
-import { Marker } from '@/types/Marker.type';
+import { MarkerRead } from '@/types/Marker.type';
 
 import styles from './styles';
 
@@ -14,43 +12,38 @@ const initialRegion = {
   longitudeDelta: 0.0421,
 };
 
-const initialMarkers: Marker[] = [
-  {
-    id: 1,
-    latitude: 37.78825,
-    longitude: -122.4324,
-    createdAt: new Date(),
-    markerImages: [],
-  },
-];
+/** Props компонента карты. */
+interface MapProps {
+  /** Массив маркеров для отображения на карте. */
+  markers: MarkerRead[];
+
+  /**
+   * Обработчик долгого нажатия на карту.
+   * @param event - Событие длительного нажатия.
+   */
+  onLongPress: (event: LongPressEvent) => void;
+
+  /**
+   * Обработчик нажатия на маркер.
+   * @param marker - Данные маркера.
+   */
+  onMarkerPress: (marker: MarkerRead) => void;
+}
 
 /**
- * Компонент для отображения карты.
+ * Компонент для отображения карты из react-native-maps.
  * @component
  */
-const Map: React.FC = () => {
-  const [markers, setMarkers] = useState<Marker[]>(initialMarkers);
-
-  const handleDoublePress = (event: LongPressEvent) => {
-    const { latitude, longitude } = event.nativeEvent.coordinate;
-
-    const newMarkerId = Math.max(...markers.map((marker) => marker.id));
-
-    setMarkers((prev) => [
-      ...prev,
-      {
-        id: newMarkerId + 1,
-        latitude: latitude,
-        longitude: longitude,
-        createdAt: new Date(),
-        markerImages: [],
-      },
-    ]);
-  };
-
+const Map: React.FC<MapProps> = ({ markers, onLongPress, onMarkerPress }) => {
   return (
-    <MapView style={styles.map} initialRegion={initialRegion} onLongPress={handleDoublePress}>
-      <MarkerList markers={markers} />
+    <MapView style={styles.map} initialRegion={initialRegion} onLongPress={onLongPress}>
+      {markers.map((marker) => (
+        <Marker
+          key={marker.id}
+          coordinate={{ latitude: marker.latitude, longitude: marker.longitude }}
+          onPress={() => onMarkerPress(marker)}
+        />
+      ))}
     </MapView>
   );
 };
