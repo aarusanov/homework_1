@@ -1,6 +1,5 @@
+import { MarkerCreate, MarkerRead } from '@/types/Marker.type';
 import { SQLiteDatabase } from 'expo-sqlite';
-
-import { Marker } from '@/types/Marker.type';
 
 /**
  * Сервис для работы с маркерами в базе данных.
@@ -11,8 +10,8 @@ const MarkerService = {
    * @param db - Экземпляр базы данных.
    * @returns Промис с массивом маркеров.
    */
-  getMarkerAsync: async (db: SQLiteDatabase): Promise<Marker[]> => {
-    return db.getAllAsync<Marker>('SELECT * FROM marker LEFT JOIN marker_image ON marker.id = marker_image.markerId');
+  getMarkerAsync: async (db: SQLiteDatabase): Promise<MarkerRead[]> => {
+    return db.getAllAsync<MarkerRead>('SELECT m.id, m.latitude, m.longitude, m.createdAt FROM marker AS m;');
   },
 
   /**
@@ -22,7 +21,7 @@ const MarkerService = {
    * @returns Идентификатор созданного маркера.
    * @throws {Error} Если не указаны широта или долгота.
    */
-  createMarkerAsync: async (db: SQLiteDatabase, data: Partial<Marker>): Promise<number> => {
+  createMarkerAsync: async (db: SQLiteDatabase, data: MarkerCreate): Promise<number> => {
     const { latitude, longitude } = data;
 
     if (!latitude || !longitude) {
