@@ -2,7 +2,7 @@ import MapView, { LongPressEvent, Marker } from 'react-native-maps';
 
 import { MarkerRead } from '@/types/Marker.type';
 
-import styles from './styles';
+import styles from './Map.styles';
 
 /** Начальное положение на карте. */
 const initialRegion = {

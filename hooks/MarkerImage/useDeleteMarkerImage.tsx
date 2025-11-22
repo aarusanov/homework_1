@@ -45,6 +45,7 @@ const useDeleteMarkerImage = ({ onSuccess, onError }: UseDeleteMarkerImageProps 
       onSuccess?.();
     },
     onError: onError,
+    throwOnError: true,
   });
 
   return { deleteMarkerImageAsync, isPending };

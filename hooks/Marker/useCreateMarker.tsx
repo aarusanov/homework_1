@@ -49,6 +49,7 @@ const useCreateMarker = ({ onSuccess, onError }: UseCreateMarkerProps = {}): Use
       onSuccess?.(id);
     },
     onError: onError,
+    throwOnError: true,
   });
 
   return { createMarkerAsync, isPending };

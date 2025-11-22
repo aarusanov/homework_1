@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
 import { useDbContext } from '@/database';
 import MarkerService from '@/services/Marker.service';
@@ -23,10 +23,9 @@ interface UseGetMarkersResult {
 const useGetMarkers = (): UseGetMarkersResult => {
   const db = useDbContext();
 
-  const { data, isLoading, isError } = useQuery<MarkerRead[]>({
+  const { data, isLoading, isError } = useSuspenseQuery<MarkerRead[]>({
     queryKey: ['marker'],
     queryFn: async () => await MarkerService.getMarkerAsync(db),
-    enabled: true,
   });
 
   return {

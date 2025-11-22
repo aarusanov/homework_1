@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
 import { useDbContext } from '@/database';
 import MarkerImage from '@/services/MarkerImage.service';
@@ -29,10 +29,9 @@ interface UseGetMarkerImagesProps {
 const useGetMarkerImages = ({ markerId }: UseGetMarkerImagesProps): UseGetMarkerImagesResult => {
   const db = useDbContext();
 
-  const { data, isLoading, isError } = useQuery<MarkerImageRead[]>({
-    queryKey: ['markerImage'],
+  const { data, isLoading, isError } = useSuspenseQuery<MarkerImageRead[]>({
+    queryKey: ['markerImage', markerId],
     queryFn: async () => await MarkerImage.getMarkerImageAsync(db, markerId),
-    enabled: true,
   });
 
   return {

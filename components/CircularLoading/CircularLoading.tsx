@@ -1,6 +1,6 @@
 import { ActivityIndicator, View } from 'react-native';
 
-import styles from './styles';
+import styles from './CircularLoading.styles';
 
 /**
  * Компонент кругового индикатора загрузки.

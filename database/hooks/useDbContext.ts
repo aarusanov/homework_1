@@ -5,7 +5,7 @@ import { DatabaseContext } from '../DatabaseProvider';
 
 /**
  * Хук для доступа к контексту базы данных.
- * @throws {Error} Если используется вне DatabaseProvider.
+ * @throws {Error} Если используется вне `DatabaseProvider`.
  */
 export const useDbContext = (): SQLiteDatabase => {
   const context = useContext(DatabaseContext);

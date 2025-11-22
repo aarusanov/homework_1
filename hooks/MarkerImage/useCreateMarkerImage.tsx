@@ -44,11 +44,12 @@ const useCreateMarkerImage = ({ onSuccess, onError }: UseCreateMarkerImageProps 
 
   const { mutateAsync: createMarkerImageAsync, isPending } = useMutation({
     mutationFn: async ({ image }: CreateRecordArgs) => await MarkerImage.createMarkerImageAsync(db, image),
-    onSuccess: (id: number) => {
-      queryClient.invalidateQueries({ queryKey: ['markerImage'] });
+    onSuccess: (id, { image }) => {
+      queryClient.invalidateQueries({ queryKey: ['markerImage', image.markerId] });
       onSuccess?.(id);
     },
     onError: onError,
+    throwOnError: true,
   });
 
   return { createMarkerImageAsync, isPending };

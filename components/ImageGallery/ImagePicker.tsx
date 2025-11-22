@@ -3,7 +3,7 @@ import { launchImageLibraryAsync } from 'expo-image-picker';
 import { useCallback } from 'react';
 import { TouchableOpacity } from 'react-native';
 
-import styles from './styles';
+import styles from './ImageGallery.styles';
 
 /** Props компонента выбора изображения. */
 interface ImagePickerProps {

@@ -3,8 +3,8 @@ import { FlatList, Image, TouchableOpacity, View } from 'react-native';
 
 import { MarkerImageRead } from '@/types/MarkerImage.type';
 
+import styles from './ImageGallery.styles';
 import ImagePicker from './ImagePicker';
-import styles from './styles';
 
 /** Тип элемента галереи: изображение, кнопка выбора или пустой элемент. */
 type GalleryItemType = MarkerImageRead | { type: 'picker' | 'blank' };
@@ -82,7 +82,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, numColumns = 3, onP
   return (
     <FlatList
       data={flatListData}
-      numColumns={3}
+      numColumns={numColumns}
       horizontal={false}
       contentContainerStyle={{ alignItems: 'stretch' }}
       showsVerticalScrollIndicator={false}
